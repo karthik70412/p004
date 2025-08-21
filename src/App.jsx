@@ -1,21 +1,29 @@
 import React, { Component } from 'react';
 import './App.css';
+
 class App extends Component {
   constructor() {
     super();
-    this.state = {index: 0, slideCount: 3};
+    this.state = { index: 0, slideCount: 3 };
     this.autoSlide = this.autoSlide.bind(this);
   }
+
   componentDidMount() {
     this.interval = setInterval(this.autoSlide, 3000);
   }
-  autoSlide(){
-    let nextIndex = this.state.index + 1 
-    
-    this.setState({index: nextIndex});
+
+  componentWillUnmount() {
+    clearInterval(this.interval);
   }
+
+  autoSlide() {
+    let nextIndex = (this.state.index + 1) % this.state.slideCount;
+    document.getElementById("slideRef").style.transform = `translateX(-${nextIndex * 100}%)`;
+    this.setState({ index: nextIndex });
+  }
+
   render() {
-    const{index, slideCount} = this.state;
+    const { index } = this.state;
     return (
       <>
         <header>
@@ -23,7 +31,7 @@ class App extends Component {
         </header>
         <section>
           <div className='slider'>
-            <div className='slides'>
+            <div className='slides' id='slideRef'>
               <div className='slide s1'></div>
               <div className='slide s2'></div>
               <div className='slide s3'></div>
